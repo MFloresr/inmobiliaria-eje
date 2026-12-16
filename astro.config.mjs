@@ -4,7 +4,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://www.ejeinmuebles.example',
+  site: 'https://inmobiliaria-eje.vercel.app',
   integrations: [sitemap()],
   trailingSlash: 'always',
   build: { format: 'directory' },
