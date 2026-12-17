@@ -4,20 +4,27 @@
    negro, con su nombre en una columna estrecha a la izquierda y el contenido a la derecha. Las cifras son el adorno. */
 @import './kit.css';
 @import '@fontsource-variable/inter-tight';
+/* Modo claro u oscuro: sigue al sistema y el botón de la cabecera lo fija. Los colores usan light-dark(claro, oscuro). */
+:root {
+  --bloque: light-dark(#0a0a0a, #1f1f1f);
+  --campo: light-dark(#fff, #0b0b0b);
+  --azul-texto: light-dark(#1429ff, #8c99ff); color-scheme: light dark; }
+:root[data-tema='claro'] { color-scheme: light; }
+:root[data-tema='oscuro'] { color-scheme: dark; }
 
 :root {
-  --lienzo: #ffffff;
-  --blanco: #ffffff;
-  --gris-claro: #efefec;
-  --tinta: #0a0a0a;
-  --tinta-2: #2a2a2a;
-  --gris: #4a4a4a;
-  --linea: #0a0a0a;
+  --lienzo: light-dark(#ffffff, #0d0d0d);
+  --blanco: light-dark(#ffffff, #151515);
+  --gris-claro: light-dark(#efefec, #1c1c1b);
+  --tinta: light-dark(#0a0a0a, #f2f2ee);
+  --tinta-2: light-dark(#2a2a2a, #d4d4ce);
+  --gris: light-dark(#4a4a4a, #a9a9a3);
+  --linea: light-dark(#0a0a0a, #f2f2ee);
   --acento: #1429ff;
-  --acento-texto: #1429ff;
+  --acento-texto: light-dark(#1429ff, #8c99ff);
   --azul: #1429ff;
-  --verde: #0f7a4d;
-  --peligro: #b3261e;
+  --verde: light-dark(#0f7a4d, #4cc27f);
+  --peligro: light-dark(#b3261e, #ff8a7d);
   --foco: #ff5b00;
   --f-titulo: 'Inter Tight Variable', system-ui, sans-serif;
   --f-texto: 'Inter Tight Variable', system-ui, sans-serif;
@@ -44,16 +51,16 @@ select, input[type='text'], input[type='email'], input[type='tel'], input[type='
   background: var(--azul); border: 2px solid var(--azul); border-radius: 0; transition: background-color 0.12s, color 0.12s;
 }
 .btn::after { content: '→'; font-weight: 400; }
-.btn:hover { background: var(--tinta); border-color: var(--tinta); }
-.btn--negro { background: var(--tinta); border-color: var(--tinta); } .btn--negro:hover { background: var(--azul); border-color: var(--azul); }
-.btn--linea { background: transparent; color: var(--tinta); border-color: var(--tinta); } .btn--linea:hover { background: var(--tinta); color: #fff; }
+.btn:hover { background: var(--bloque); border-color: var(--tinta); }
+.btn--negro { background: var(--bloque); border-color: var(--tinta); } .btn--negro:hover { background: var(--azul); border-color: var(--azul); }
+.btn--linea { background: transparent; color: var(--tinta); border-color: var(--tinta); } .btn--linea:hover { background: var(--bloque); color: #fff; }
 .btn--sin-flecha::after { content: none; }
 .btn--peq { min-height: 42px; padding: 0 16px; font-size: 0.95rem; }
 .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-.enlace { color: var(--azul); font-weight: 700; }
+.enlace { color: var(--azul-texto); font-weight: 700; }
 
 /* Cabecera */
-.cabecera { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 2px solid var(--tinta); }
+.cabecera { position: sticky; top: 0; z-index: 50; background: var(--blanco); border-bottom: 2px solid var(--tinta); }
 .cabecera__fila { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 68px; }
 .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 800 2.1rem/1 var(--f-titulo); letter-spacing: -0.07em; flex: none; }
 .logo svg { width: 28px; height: 28px; }
@@ -61,16 +68,16 @@ select, input[type='text'], input[type='email'], input[type='tel'], input[type='
 .nav ul { display: flex; gap: 0; list-style: none; margin: 0; padding: 0; border-inline: 0; }
 .nav a { display: block; white-space: nowrap; padding: 24px 16px; font: 600 1rem/1 var(--f-texto); letter-spacing: -0.01em; text-decoration: none; }
 .nav a:hover { background: var(--gris-claro); }
-.nav a[aria-current='page'] { background: var(--tinta); color: #fff; }
+.nav a[aria-current='page'] { background: var(--bloque); color: #fff; }
 .cabecera__acciones { display: flex; align-items: center; gap: 10px; flex: none; }
 .cabecera__acciones .btn { display: none; white-space: nowrap; }
 @media (min-width: 640px) { .cabecera__acciones .btn { display: inline-flex; } }
 .fav-cuenta { display: inline-flex; align-items: center; gap: 6px; font: 700 1rem var(--f-texto); text-decoration: none; padding: 8px 10px; border: 2px solid var(--tinta); }
-.fav-cuenta:hover { background: var(--tinta); color: #fff; }
-.burger { width: 46px; height: 46px; display: grid; place-items: center; background: transparent; border: 2px solid var(--tinta); cursor: pointer; }
-.burger span, .burger span::before, .burger span::after { display: block; width: 20px; height: 2px; background: var(--tinta); position: relative; content: ''; }
+.fav-cuenta:hover { background: var(--bloque); color: #fff; }
+.burger, .tema { width: 46px; height: 46px; display: grid; place-items: center; background: transparent; border: 2px solid var(--tinta); cursor: pointer; }
+.burger span, .burger span::before, .burger span::after { display: block; width: 20px; height: 2px; background: var(--bloque); position: relative; content: ''; }
 .burger span::before { position: absolute; top: -6px; } .burger span::after { position: absolute; top: 6px; }
-.menu-movil { display: none; border-top: 2px solid var(--tinta); background: #fff; }
+.menu-movil { display: none; border-top: 2px solid var(--tinta); background: var(--blanco); }
 .menu-movil.abierto { display: block; }
 .menu-movil ul { list-style: none; margin: 0; padding: 0 var(--lado) 20px; }
 .menu-movil a { display: block; padding: 14px 0; font: 800 2.4rem/1 var(--f-titulo); letter-spacing: -0.05em; text-decoration: none; border-bottom: 2px solid var(--tinta); }
@@ -112,7 +119,7 @@ select, input[type='text'], input[type='email'], input[type='tel'], input[type='
 
 /* Tarjeta de propiedad */
 .rejilla { display: grid; gap: 0; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); border-top: 2px solid var(--tinta); border-left: 2px solid var(--tinta); }
-.prop { position: relative; border-right: 2px solid var(--tinta); border-bottom: 2px solid var(--tinta); background: #fff; display: flex; flex-direction: column; }
+.prop { position: relative; border-right: 2px solid var(--tinta); border-bottom: 2px solid var(--tinta); background: var(--blanco); display: flex; flex-direction: column; }
 .prop:hover { background: var(--azul); color: #fff; }
 .prop img { aspect-ratio: 4 / 3; width: 100%; object-fit: cover; border-bottom: 2px solid var(--tinta); }
 .prop__cuerpo { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
@@ -122,11 +129,11 @@ select, input[type='text'], input[type='email'], input[type='tel'], input[type='
 .prop__precio { font: 800 2.6rem/0.95 var(--f-titulo); letter-spacing: -0.06em; margin-top: auto; padding-top: 10px; } .prop__precio small { font: 600 0.95rem var(--f-texto); letter-spacing: 0; }
 .prop__datos { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid currentColor; margin-top: 10px; }
 .prop__datos div { padding: 8px 0 0; } .prop__datos b { display: block; font: 800 1.35rem/1 var(--f-titulo); letter-spacing: -0.04em; } .prop__datos span { font-size: 0.8rem; }
-.energia { display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; padding: 0 6px; background: var(--tinta); color: #fff; font: 800 0.9rem var(--f-titulo); }
+.energia { display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; padding: 0 6px; background: var(--bloque); color: #fff; font: 800 0.9rem var(--f-titulo); }
 .prop:hover .energia { background: #fff; color: var(--azul); }
-.fav { position: absolute; right: 10px; top: 10px; z-index: 3; width: 44px; height: 44px; display: grid; place-items: center; background: #fff; border: 2px solid var(--tinta); cursor: pointer; font-size: 1.3rem; line-height: 1; color: var(--tinta); }
+.fav { position: absolute; right: 10px; top: 10px; z-index: 3; width: 44px; height: 44px; display: grid; place-items: center; background: var(--blanco); border: 2px solid var(--tinta); cursor: pointer; font-size: 1.3rem; line-height: 1; color: var(--tinta); }
 .fav[aria-pressed='true'] { background: var(--azul); color: #fff; }
-.etiqueta-dest { position: absolute; left: 0; top: 0; z-index: 2; background: var(--tinta); color: #fff; font: 800 0.8rem var(--f-texto); padding: 6px 10px; }
+.etiqueta-dest { position: absolute; left: 0; top: 0; z-index: 2; background: var(--bloque); color: #fff; font: 800 0.8rem var(--f-texto); padding: 6px 10px; }
 
 /* Buscar */
 .filtros { display: grid; gap: 0; border: 2px solid var(--tinta); margin-bottom: 22px; }
@@ -138,7 +145,7 @@ select, input[type='text'], input[type='email'], input[type='tel'], input[type='
 .filtros fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 .seg { display: flex; } .seg input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .seg span { display: block; padding: 6px 12px; border: 2px solid var(--tinta); font: 800 1rem var(--f-titulo); cursor: pointer; margin-right: -2px; }
-.seg input:checked + span { background: var(--tinta); color: #fff; }
+.seg input:checked + span { background: var(--bloque); color: #fff; }
 .seg input:focus-visible + span { outline: 3px solid var(--foco); outline-offset: 2px; position: relative; z-index: 1; }
 .resultados-cab { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px; margin-bottom: 14px; }
 .resultados-cab p { margin: 0; font: 800 1.4rem var(--f-titulo); letter-spacing: -0.03em; }
@@ -160,7 +167,7 @@ select, input[type='text'], input[type='email'], input[type='tel'], input[type='
 .ficha-cuerpo { display: grid; gap: 40px; padding-block: 28px 60px; }
 @media (min-width: 960px) { .ficha-cuerpo { grid-template-columns: 7fr 5fr; align-items: start; } }
 .ficha-cuerpo aside { position: sticky; top: 90px; }
-.energia-escala { display: flex; gap: 2px; margin: 8px 0 16px; } .energia-escala span { flex: 1; text-align: center; padding: 6px 0; font: 800 1rem var(--f-titulo); color: #fff; background: #8a8a8a; opacity: 0.55; } .energia-escala span.on { opacity: 1; background: var(--tinta); outline: 3px solid var(--azul); outline-offset: 2px; position: relative; z-index: 1; }
+.energia-escala { display: flex; gap: 2px; margin: 8px 0 16px; } .energia-escala span { flex: 1; text-align: center; padding: 6px 0; font: 800 1rem var(--f-titulo); color: #fff; background: #8a8a8a; opacity: 0.55; } .energia-escala span.on { opacity: 1; background: var(--bloque); outline: 3px solid var(--azul); outline-offset: 2px; position: relative; z-index: 1; }
 
 /* Calculadoras */
 .calc { display: grid; gap: 0; border: 2px solid var(--tinta); }
@@ -189,7 +196,7 @@ select, input[type='text'], input[type='email'], input[type='tel'], input[type='
 .opinion { margin: 0; padding: 22px 22px 22px 0; } .opinion blockquote { margin: 0 0 14px; font: 700 1.5rem/1.15 var(--f-titulo); letter-spacing: -0.03em; } .opinion figcaption { font-size: 0.95rem; }
 .opinion + .opinion { padding-left: 22px; }
 .entradas { display: grid; gap: 0; border-top: 2px solid var(--tinta); border-left: 2px solid var(--tinta); grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
-.entrada { position: relative; border-right: 2px solid var(--tinta); border-bottom: 2px solid var(--tinta); display: flex; flex-direction: column; background: #fff; }
+.entrada { position: relative; border-right: 2px solid var(--tinta); border-bottom: 2px solid var(--tinta); display: flex; flex-direction: column; background: var(--blanco); }
 .entrada:hover { background: var(--gris-claro); }
 .entrada img { aspect-ratio: 16 / 10; width: 100%; object-fit: cover; border-bottom: 2px solid var(--tinta); }
 .entrada__cuerpo { padding: 14px 16px 20px; } .entrada__meta { font: 700 0.85rem var(--f-texto); margin-bottom: 6px; }
@@ -197,7 +204,7 @@ select, input[type='text'], input[type='email'], input[type='tel'], input[type='
 .foto-recta img { width: 100%; height: 100%; object-fit: cover; border: 2px solid var(--tinta); }
 
 /* Pie */
-.pie { background: var(--tinta); color: #d9d9d4; padding-bottom: 28px; }
+.pie { background: var(--bloque); color: #d9d9d4; padding-bottom: 28px; }
 .pie a { color: #fff; } .pie a:hover { color: #9aa5ff; }
 .pie__aviso { background: var(--azul); color: #fff; text-align: center; font: 700 0.9rem var(--f-texto); padding: 7px var(--lado); }
 .pie__contenido { padding-top: 52px; }
