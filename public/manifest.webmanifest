@@ -1,0 +1,32 @@
+{
+  "id": "/",
+  "name": "Eje",
+  "short_name": "Eje",
+  "description": "Pisos, áticos y casas en venta y alquiler en Barcelona y el Vallès. Busca con filtros, calcula tu hipoteca y averigua cuánto vale tu vivienda.",
+  "lang": "es",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "/pwa/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
